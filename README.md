@@ -65,18 +65,18 @@ Avec l'interface graphique de Cypress :
 npx cypress open
 
 
-## Contenu des tests (18 tests, dossier `cypress/e2e`)
+## Contenu des tests (19 tests, dossier `cypress/e2e`)
 | Fichier | Nombre | Ce qui est testé |
 
 | `api.cy.js` | 8 | Requêtes API : connexion, panier, produits, avis |
 | `connexion.cy.js` | 2 | Connexion avec un bon et un mauvais mot de passe |
 | `panier.cy.js` | 4 | Ajout au panier, stock, quantité limite, produit en rupture |
-| `smoke.cy.js` | 2 | Présence des champs et boutons essentiels |
+| `smoke.cy.js` | 3 | Présence des champs et boutons essentiels et du champ de disponibilité  produit |
 | `xss.cy.js` | 1 | Faille XSS dans l'espace commentaire |
 | `premier-test.cy.js` | 1 | Affichage de la page d'accueil |
 
-## Résultats de la campagne (16/12/2026, Chrome 159)
-18 tests : 15 réussis, 3 en échec.
+## Résultats de la campagne (22/12/2026, Chrome)
+19 tests : 16 réussis, 3 en échec.
 Les 3 échecs sont des **bugs réels** de l'application, décrits dans le bilan (rapports d'incident) :
 - un produit en rupture de stock peut être ajouté au panier (tests 7 et 14) ;
 - une quantité supérieure à 20 peut être ajoutée au panier (test 13).

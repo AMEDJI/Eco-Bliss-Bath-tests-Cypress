@@ -18,4 +18,11 @@ describe("Smoke tests", () => {
     cy.get('[data-cy="detail-product-add"]').should("be.visible");       // le bouton Ajouter au panier est présent
   });
 
+  it("La fiche produit affiche le champ de disponibilité du produit", () => {
+    cy.visit("http://localhost:4200/#/products/6");                      // ouvrir une fiche produit (« Dans la forêt »)
+    cy.get('[data-cy="detail-product-stock"]')                           // trouver le champ de disponibilité
+      .should("be.visible")                                              // il est présent et visible
+      .and("contain", "en stock");                                       // il affiche bien la disponibilité (ex. « 12 en stock »)
+  });
+
 });
